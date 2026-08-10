@@ -12,9 +12,9 @@ export const Description = () => {
   const sitesText = t("sitesText");
 
   const cv_pt =
-    "https://drive.google.com/file/d/1pmOJkmnGt2n05tlWuYo5sOvnbOIVot2I/view?usp=drive_link";
+    "https://drive.google.com/file/d/1bl2gTBxg3qTZKj9JhbH2ir2Xu12qYjQz/view?usp=drive_link";
   const cv_en =
-    "https://drive.google.com/file/d/1_4Z5YZDKVJhlUOSoG04QEfFH-LIZbcu6/view?usp=drive_link";
+    "https://drive.google.com/file/d/1zjWRczJHbEhFFt6B87nsU9wuAD7u0Yw1/view?usp=drive_link";
 
   const resumeLink = currentLanguage === "pt" ? cv_pt : cv_en;
 
