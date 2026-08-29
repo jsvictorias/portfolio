@@ -1,7 +1,7 @@
 :root {
-  --filter-primary: #ff2e63; 
-  --filter-bg: #ffc2cd;      
-  --filter-text-btn: #ffffff;
+  --filter-primary: #ff2e63;
+  --filter-bg: #ffc2cd;
+  --filter-text-btn: var(--color-off-white);
   --filter-text-list: #000000;
   --filter-radius: 12px;
 }
@@ -9,7 +9,7 @@
 .filter-wrapper {
   width: 100%;
   max-width: 200px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-main);
   font-weight: 700;
   position: relative;
   z-index: 10;

@@ -1,6 +1,6 @@
 :root {
   --nav-bg: rgba(17, 17, 17, 0.95);
-  --nav-text: #FFFFFF;
+  --nav-text: var(--color-off-white);
   --nav-neon: #FF4375;
   --nav-height: 10vh;
 }
@@ -51,7 +51,7 @@
   height: 100%;
   display: flex;
   align-items: center;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-title);
   font-weight: 800;
   font-size: 3rem;
   letter-spacing: 2px;
@@ -70,7 +70,7 @@
 }
 
 .navbar-link {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-main);
   font-size: 1.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -145,7 +145,7 @@
 }
 
 .navbar-mobile-link {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-main);
   font-size: 2rem;
   font-weight: 800;
   cursor: pointer;

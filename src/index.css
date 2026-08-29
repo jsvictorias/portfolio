@@ -1,6 +1,6 @@
 :root {
   --bg-color: #111111;
-  --text-color: #ffffff;
+  --text-color: #ECE7E2;
 }
 
 :root[data-theme='light'] {
@@ -10,7 +10,7 @@
 
 :root[data-theme='dark'] {
   --bg-color: #111111;
-  --text-color: #ffffff;
+  --text-color: #ECE7E2;
 }
 ::-webkit-scrollbar {
     width: 12px;
@@ -42,6 +42,7 @@ html {
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
+  font-family: var(--font-main);
   transition: background 0.2s ease, color 0.2s ease;
 }
 .container-about-me,

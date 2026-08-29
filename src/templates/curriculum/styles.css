@@ -3,7 +3,7 @@
   --bg-card: rgba(26, 26, 26, 0.6);
   --primary-pink: #ec4899;
   --primary-purple: #a21caf;
-  --text-white: #ffffff;
+  --text-white: var(--color-off-white);
   --text-gray: #9ca3af;
   --text-gray-dark: #6b7280;
   --border-light: rgba(255, 255, 255, 0.05);
@@ -14,7 +14,7 @@
   min-height: 100vh;
   background-color: var(--bg-dark);
   color: var(--text-white);
-  font-family: sans-serif;
+  font-family: var(--font-main);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -85,6 +85,7 @@
 }
 
 .main-title {
+  font-family: var(--font-title);
   font-size: 6rem;
   font-weight: bold;
   letter-spacing: -0.025em;
@@ -165,9 +166,10 @@
   background-color: var(--primary-pink);
 }
 .card-title {
+  font-family: var(--font-title);
   font-size: 2rem;
   font-weight: 600;
-  color: #f3f4f6;
+  color: var(--color-off-white);
   margin-bottom: 2.5rem;
   transition: color 0.3s;
 }

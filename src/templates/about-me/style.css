@@ -1,8 +1,8 @@
 .container-about-me {
     height: 120vh;
     width: 100%;
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--bg-color);
+    color: var(--text-color);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -43,12 +43,14 @@
 }
 
 .title-text {
+    font-family: var(--font-title);
     font-weight: 700;
     font-size: clamp(3rem, 5vw, 6rem);
     white-space: nowrap;
     display: flex;
 }
 .description {
+    font-family: var(--font-main);
     font-size: clamp(1.4rem, 2vw, 3rem);
     line-height: 1.5;
     text-align: center;

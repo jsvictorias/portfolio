@@ -64,7 +64,7 @@
 }
 
 .education-title {
-    font-family: var(--font-main);
+    font-family: var(--font-title);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--text-color); 
@@ -142,6 +142,7 @@
     transform: rotate(90deg);
 }
 .accordion-title-text {
+    font-family: var(--font-title);
     font-size: 2.2rem;
     font-weight: 600;
     color: var(--neon-pink);
@@ -163,12 +164,12 @@
     transition-delay: 0s, 0.1s;
 }
 .accordion-description {
-    padding: 0 0 1.875rem 3.625rem; 
+    padding: 0 0 1.875rem 3.625rem;
     font-size: 2rem;
     line-height: 1.6;
-    color: var(--color-white); 
+    color: var(--text-color);
     transition: color 0.3s ease;
-    font-family: 'Courier New', Courier, monospace;
+    font-family: var(--font-main);
 }
 
 @media (min-width: 48rem) {

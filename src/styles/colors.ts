@@ -9,7 +9,10 @@ const colors = `
     --color-black: #000;
     --color-bg-gray: #252525;
     --color-white: #fff;
+    --color-off-white: #ECE7E2;
     --color-shadow-gray: #ffffff55;
+    --font-title: 'Playfair Display', 'Georgia', serif;
+    --font-main: 'Quicksand', 'Trebuchet MS', sans-serif;
     '--color-neon-pink': '#FF4375',
     '--color-neon-pink-hover': '#FF5A88',
     '--color-star-1': '#B5CAF1',
