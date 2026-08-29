@@ -11,12 +11,8 @@ export const Description = () => {
   const nameText = t("nameText");
   const sitesText = t("sitesText");
 
-  const cv_pt =
-    "https://drive.google.com/file/d/1bl2gTBxg3qTZKj9JhbH2ir2Xu12qYjQz/view?usp=drive_link";
-  const cv_en =
-    "https://drive.google.com/file/d/1zjWRczJHbEhFFt6B87nsU9wuAD7u0Yw1/view?usp=drive_link";
-
-  const resumeLink = currentLanguage === "pt" ? cv_pt : cv_en;
+  const resumeLink =
+    currentLanguage === "pt" ? "/cvs/pt-cv.pdf" : "/cvs/en-cv.pdf";
 
   const typedHello = useTyping({ text: helloText, startDelay: 800 });
   const typedName = useTyping({ text: nameText, startDelay: 500 });
@@ -50,7 +46,12 @@ export const Description = () => {
         </li>
 
         <li className="icon">
-          <a href={resumeLink} target="_blank" rel="noopener noreferrer">
+          <a
+            href={resumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={currentLanguage === "pt" ? "Ver currículo" : "View resume"}
+          >
             <Curriculum />
           </a>
         </li>
