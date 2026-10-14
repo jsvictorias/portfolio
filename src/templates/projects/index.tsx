@@ -15,7 +15,7 @@ interface ProjectData {
     "link-site"?: string;
     descrição: string;
     type: string;
-    img: string;
+    img?: string;
 }
 const ArrowIcon = ({ rotated }: { rotated?: boolean }) => (
     <svg
@@ -88,8 +88,7 @@ export const Projects = () => {
                         return (
                             <div className="grid-cell" key={proj.id || index}>
                                 <ProjectItem
-                                    img={proj['img']}
-
+                                    index={startIndex + index}
                                     // Usa o título traduzido
                                     title={translatedTitle}
 

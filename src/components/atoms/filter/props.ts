@@ -11,7 +11,6 @@ export const useCategories = (): Category[] => {
     const t = getT(filterMessages);
 
     return [
-        { id: 'design', label: t("design") },
         { id: 'frontend', label: t("frontend") },
         { id: 'mobile', label: t("mobile") },
         { id: 'quantica', label: t("quantica") },

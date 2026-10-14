@@ -1,7 +1,6 @@
 export const filterMessages = {
     pt: {
         filtro: "Filtro",
-        design: "Design",
         frontend: "FrontEnd",
         mobile: "App Mobile",
         quantica: "Quântica",
@@ -9,7 +8,6 @@ export const filterMessages = {
     },
     en: {
         filtro: "Filter",
-        design: "Design",
         frontend: "FrontEnd",
         mobile: "App Mobile",
         quantica: "Quantum",
