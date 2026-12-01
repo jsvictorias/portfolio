@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import './styles.css';
 import FilterCollapse from '../../components/atoms/filter';
 import { useLanguage } from '../../context/LanguageContext';
@@ -34,6 +34,7 @@ export const Projects = () => {
 
     const [activeFilters, setActiveFilters] = useState<string[]>([]);
     const [currentPage, setCurrentPage] = useState(1);
+    const gridRef = useRef<HTMLDivElement>(null);
 
     const ITEMS_PER_PAGE = 6;
 
@@ -49,8 +50,9 @@ export const Projects = () => {
         );
     }, [activeFilters]);
 
-    const totalPages = Math.ceil(allProjectsList.length / ITEMS_PER_PAGE);
-    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const totalPages = Math.max(1, Math.ceil(allProjectsList.length / ITEMS_PER_PAGE));
+    const page = Math.min(currentPage, totalPages);
+    const startIndex = (page - 1) * ITEMS_PER_PAGE;
     const currentProjects = allProjectsList.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
     const handleFilter = (ids: string[]) => {
@@ -58,12 +60,14 @@ export const Projects = () => {
         setCurrentPage(1);
     };
 
-    const handleNextPage = () => {
-        if (currentPage < totalPages) setCurrentPage(prev => prev + 1);
-    };
-
-    const handlePrevPage = () => {
-        if (currentPage > 1) setCurrentPage(prev => prev - 1);
+    const goToPage = (next: number) => {
+        if (next < 1 || next > totalPages) return;
+        setCurrentPage(next);
+        // Em telas pequenas o grid é longo: volta para o topo dos cards ao trocar de página
+        const top = gridRef.current?.getBoundingClientRect().top ?? 0;
+        if (top < 0) {
+            gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     };
 
     return (
@@ -75,7 +79,7 @@ export const Projects = () => {
             </div>
 
             <div className="projects-grid-wrapper">
-                <div className="projects-grid">
+                <div className="projects-grid" ref={gridRef}>
                     {currentProjects.map((proj, index) => {
                         // LÓGICA DE TRADUÇÃO AQUI:
                         // 1. Tenta pegar a translationKey
@@ -95,7 +99,6 @@ export const Projects = () => {
                                     techs={(proj.techs || []).join(' * ')}
                                     linksite={proj['link-site']}
                                     linkgithub={proj['link-github']}
-                                    description={proj['descrição']}
                                     id={proj.type as any}
                                 />
                             </div>
@@ -104,27 +107,31 @@ export const Projects = () => {
                 </div>
 
                 {totalPages > 1 && (
-                    <div className="pagination-controls">
-                        <span className="page-indicator">
-                            {currentPage} / {totalPages}
-                        </span>
-
+                    <nav className="pagination-controls" aria-label="Paginação">
                         <button
-                            onClick={handlePrevPage}
-                            disabled={currentPage === 1}
+                            type="button"
+                            onClick={() => goToPage(page - 1)}
+                            disabled={page === 1}
                             className="nav-btn"
+                            aria-label="Página anterior"
                         >
                             <ArrowIcon rotated />
                         </button>
 
+                        <span className="page-indicator" aria-live="polite">
+                            {page} / {totalPages}
+                        </span>
+
                         <button
-                            onClick={handleNextPage}
-                            disabled={currentPage === totalPages}
+                            type="button"
+                            onClick={() => goToPage(page + 1)}
+                            disabled={page === totalPages}
                             className="nav-btn"
+                            aria-label="Próxima página"
                         >
                             <ArrowIcon />
                         </button>
-                    </div>
+                    </nav>
                 )}
             </div>
         </section>

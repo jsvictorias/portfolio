@@ -38,7 +38,14 @@ const FilterCollapse: React.FC<FilterCollapseProps> = ({ onFilterChange }) => {
         className={`filter-header ${isOpen ? 'open' : ''}`}
         onClick={handleToggleOpen}
         role="button"
+        tabIndex={0}
         aria-expanded={isOpen}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleToggleOpen();
+          }
+        }}
       >
         <span>{filtro}</span>
         <span
@@ -62,6 +69,15 @@ const FilterCollapse: React.FC<FilterCollapseProps> = ({ onFilterChange }) => {
                   key={category.id}
                   className={`filter-item ${isSelected ? 'selected' : ''}`}
                   onClick={() => handleSelectCategory(category.id)}
+                  role="checkbox"
+                  aria-checked={isSelected}
+                  tabIndex={isOpen ? 0 : -1}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectCategory(category.id);
+                    }
+                  }}
                 >
                   {category.label}
                   {isSelected && <span>⚬</span>}
